@@ -45,14 +45,30 @@ travel_minutes = np.array([
     28, 30, 32, 35, 37, 40, 42, 45, 48, 52,
 ])
 
-plt.hist(travel_minutes, bins=6)
+plt.hist(travel_minutes, bins=6, edgecolor="black", linewidth=2)
 
 plt.title('Время на дорогу до университета')
 plt.xlabel('Время, мин')
 plt.ylabel('Число студентов')
 
-plt.grid(axi='y', linestyle='--', alpha=0.7)
+plt.grid(axis='y', linestyle='--', alpha=0.7)
 
 plt.tight_layout()
 plt.savefig(charts / "03_travel_time.png")
+plt.close()
+
+#Данные для задания 4
+study_hours = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6]
+test_score = [42, 47, 51, 56, 58, 64, 67, 71, 74, 81]
+
+plt.scatter(study_hours, test_score, s=70, alpha=0.7)
+
+plt.title('Подготовка и результат теста')
+plt.xlabel('Подготовка, часы')
+plt.ylabel('Баллы')
+
+plt.grid(True, linestyle='--', alpha=0.7)
+
+plt.tight_layout()
+plt.savefig(charts / "04_study_score.png")
 plt.close()
