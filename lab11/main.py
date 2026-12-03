@@ -72,3 +72,28 @@ plt.grid(True, linestyle='--', alpha=0.7)
 plt.tight_layout()
 plt.savefig(charts / "04_study_score.png")
 plt.close()
+
+#5 задание
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+
+axes[0].plot(days, visitors, marker="o", linestyle="-", linewidth=2)
+bars = axes[1].bar(courses, students)
+axes[1].bar_label(bars, padding=3)
+
+fig.suptitle('Данные студенческого кампуса')
+
+axes[0].set_title("Посещения библиотеки за неделю")
+axes[0].set_xlabel("День недели")
+axes[0].set_ylabel("Посетители, чел.")
+axes[0].grid(True, linestyle="--", alpha=0.7)
+
+axes[1].set_title("Запись на факультативы")
+axes[1].set_xlabel("Факультатив")
+axes[1].set_ylabel("Студенты, чел.")
+axes[1].set_ylim(0, 40)
+
+plt.tight_layout()
+plt.savefig(charts / "05_two_panels.png")
+plt.close()
+
+
